@@ -1,0 +1,35 @@
+cabal-version: 3.0
+name: medicontrol
+version: 1.0.0.0
+build-type: Simple
+
+executable medicontrol
+    main-is: Main.hs
+
+    hs-source-dirs: app
+
+    other-modules:
+        Medicamentos
+        Almacenamiento
+        Historial
+        Estadisticas
+        Diseno
+        Tratamientos
+        Calendario
+        Alertas
+
+    build-depends:
+        base >= 4.14 && < 5,
+        Win32 == 2.14.1.0,
+        time,
+        directory
+
+    extra-libraries:
+        comctl32
+        dwmapi
+
+    ghc-options:
+        -optlrecursos/MediControl.o
+        -optl-mwindows
+
+    default-language: Haskell2010

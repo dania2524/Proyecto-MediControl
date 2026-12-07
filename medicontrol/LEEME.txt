@@ -1,0 +1,40 @@
+MediControl - version lila pastel
+
+ARCHIVOS QUE CAMBIAN (reemplaza los tuyos):
+  app/Main.hs
+  app/Diseno.hs
+  app/Historial.hs
+  recursos/MediControl.ico   (logo nuevo, lila, 7 tamanos nitidos)
+  medicontrol.cabal          (se agregaron -optl-mwindows y la libreria dwmapi)
+
+NO TOCAR: Medicamentos.hs, Tratamientos.hs, Almacenamiento.hs,
+Estadisticas.hs, Calendario.hs, Alertas.hs y tus .dat (tus datos siguen igual).
+
+COMO COMPILAR (en tu PC con Windows):
+  cabal build
+  (o el comando que ya usas)
+
+ICONO DEL .EXE EN EL ESCRITORIO / EXPLORADOR:
+  Ese icono viene de recursos/MediControl.o, que se genera desde tu archivo .rc.
+  Para que tambien cambie, vuelve a generarlo con el mismo comando que usaste
+  antes, por ejemplo:
+    windres recursos/MediControl.rc -O coff -o recursos/MediControl.o
+  y recompila. Dentro de la app (ventana, barra de tareas y bienvenida) el logo
+  nuevo se carga solo desde recursos/MediControl.ico.
+
+QUE CAMBIO
+  - Paleta lila pastel (Diseno.hs, seccion PALETA DE COLORES).
+  - Alta resolucion: la app ya no se ve borrosa en pantallas con escala 125%/150%.
+  - Pantalla completa: al maximizar, todo se agranda y se centra (textos, botones,
+    campos y logo), sin perder lo que estabas escribiendo.
+  - Logo: mas grande en la bienvenida y se carga al tamano exacto.
+  - Ya no se abre la ventana negra de consola detras de la app.
+
+CAMBIOS DE LA 2a VERSION
+  - Historial: la confirmacion muestra solo la hora ("Hora de confirmacion: 03:42 PM").
+  - Inicio: se quito "Almacenamiento local habilitado."
+  - Mensajes y preguntas (guardar, eliminar, errores) ahora son ventanas propias con
+    los colores de la app; la barra de titulo tambien se pinta lila en Windows 11.
+  - Recuadros (listas y cuadros de texto) con marco redondeado completo, sin esquinas cortadas.
+  - Control de horarios: cada medicamento va en su propio bloque con encabezado
+    y conteo de tomas; las lineas de encabezado no se pueden marcar como tomadas.
